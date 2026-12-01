@@ -8,12 +8,17 @@ import mne
 import numpy as np
 
 
-def truncate_fif(raw, electrode=1):
-    """Remove data from a Raw object where the signal is almost 0.
+def truncate_fif(raw, electrode=1, window_sec=5.0, threshold_uv=1.0):
+    """Remove flat segments at the start and end of a Raw object.
 
-    The signal is considered close to zero if it is between
-    -0.1 and 0.1 uV. The EEG signal in the raw object is expected to be in
-    volts.
+    The signal is cut into consecutive windows of `window_sec` seconds.
+    A window is considered flat (e.g. electrodes not yet placed or already
+    removed) if the standard deviation of the signal in that window is below
+    `threshold_uv` uV. Data before the first non-flat window and after the
+    last non-flat window is removed. Working on windows rather than on
+    individual samples makes the detection robust to the low-amplitude noise
+    present in flat segments. The EEG signal in the raw object is expected
+    to be in volts.
 
     Parameters
     ----------
@@ -21,26 +26,33 @@ def truncate_fif(raw, electrode=1):
         Raw EEG data.
     electrode : int
         Index of the electrode to consider.
+    window_sec : float
+        Duration of the windows in seconds.
+    threshold_uv : float
+        Standard deviation in uV below which a window is considered flat.
 
     Returns
     -------
     mne.io.Raw
-        Raw EEG data with the signal between -1 and 1 uV removed.
+        Raw EEG data with the leading and trailing flat segments removed.
+        If no window is above the threshold, the data is returned unchanged.
     """
     data, times = raw[:]
-    electrode = data[electrode, :]*10**6  # Convert to uV
+    signal = data[electrode, :] * 10**6  # Convert to uV
 
-    mask1 = (electrode > -1) & (electrode < 1)
-    mask1 = 1 - mask1
-    mask2 = np.ones_like(mask1)
-    first_one = np.argmax(mask1)
-    last_one = len(mask1) - 1 - np.argmax(mask1[::-1])
+    # Standard deviation of each window (the last window may be shorter)
+    window = max(int(window_sec * raw.info["sfreq"]), 1)
+    starts = np.arange(0, len(signal), window)
+    lengths = np.diff(np.append(starts, len(signal)))
+    mean = np.add.reduceat(signal, starts) / lengths
+    mean_sq = np.add.reduceat(signal**2, starts) / lengths
+    std = np.sqrt(np.maximum(mean_sq - mean**2, 0))
 
-    mask2[:first_one] = 0
-    mask2[last_one + 1:] = 0
-    mask2 = mask2.astype(bool)
-
-    data = data[:, mask2]
+    active = np.flatnonzero(std >= threshold_uv)
+    if len(active) > 0:
+        first_sample = starts[active[0]]
+        last_sample = starts[active[-1]] + lengths[active[-1]]
+        data = data[:, first_sample:last_sample]
     ch_types = [
         mne.channel_type(raw.info, idx) for idx in range(raw.info['nchan'])
     ]
