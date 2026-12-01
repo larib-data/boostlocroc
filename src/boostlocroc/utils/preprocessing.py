@@ -36,6 +36,9 @@ def truncate_fif(raw, electrode=1, window_sec=5.0, threshold_uv=1.0):
     mne.io.Raw
         Raw EEG data with the leading and trailing flat segments removed.
         If no window is above the threshold, the data is returned unchanged.
+        As with :meth:`mne.io.Raw.crop`, ``first_samp`` (and ``first_time``)
+        is shifted by the removed leading segment, so ``raw.first_time`` gives
+        the position of the kept data in the original recording.
     """
     data, times = raw[:]
     signal = data[electrode, :] * 10**6  # Convert to uV
@@ -49,6 +52,7 @@ def truncate_fif(raw, electrode=1, window_sec=5.0, threshold_uv=1.0):
     std = np.sqrt(np.maximum(mean_sq - mean**2, 0))
 
     active = np.flatnonzero(std >= threshold_uv)
+    first_sample = 0
     if len(active) > 0:
         first_sample = starts[active[0]]
         last_sample = starts[active[-1]] + lengths[active[-1]]
@@ -63,7 +67,9 @@ def truncate_fif(raw, electrode=1, window_sec=5.0, threshold_uv=1.0):
         ch_types=ch_types
     )
 
-    return mne.io.RawArray(data, info)
+    # Keep track of the removed leading segment, as mne.io.Raw.crop does,
+    # so that times can be expressed relative to the original recording.
+    return mne.io.RawArray(data, info, first_samp=raw.first_samp + first_sample)
 
 
 def detrend_and_reset_time(df, var="BIS/EEG1_WAV", new_name="EEG",

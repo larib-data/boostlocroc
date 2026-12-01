@@ -100,6 +100,10 @@ def extract_loc_roc(raw):
     """Extract the LOC and ROC times from raw EEG data,
     using ONNX voting ensemble model.
 
+    Times are expressed from the beginning of the recording: `raw.first_time`
+    is taken into account, so they are not shifted when leading samples were
+    removed with `truncate_fif` or `raw.crop`.
+
     Parameters
     ----------
     raw : mne.io.Raw
@@ -108,11 +112,11 @@ def extract_loc_roc(raw):
     Returns
     -------
     time_loc : np.float
-        Time of LoC in seconds.
+        Time of LoC in seconds from the beginning of the recording.
     time_roc : np.float
-        Time of RoC in seconds.
+        Time of RoC in seconds from the beginning of the recording.
     t_proba : np.ndarray
-        Time of each epoch in seconds.
+        Time of each epoch in seconds from the beginning of the recording.
     proba : np.ndarray
         Probability of each epoch.
     """
@@ -125,6 +129,11 @@ def extract_loc_roc(raw):
     proba = smooth_probability(proba)
     # Infer times of LoC and RoC
     time_loc, time_roc, t_proba = proba_to_tloc_troc(proba, epochs_duration=30)
+    # Express times relative to the original recording, e.g. if leading
+    # samples were removed with truncate_fif or raw.crop
+    time_loc, time_roc, t_proba = (
+        x + raw.first_time for x in (time_loc, time_roc, t_proba)
+    )
     return time_loc, time_roc, t_proba, proba
 
 
@@ -134,6 +143,10 @@ def extract_loc_roc_sklearn(
     """
     Extract the LOC and ROC from raw EEG data,
     using sklearn pretrained model.
+
+    Times are expressed from the beginning of the recording: `raw.first_time`
+    is taken into account, so they are not shifted when leading samples were
+    removed with `truncate_fif` or `raw.crop`.
 
     To load the pretrained sklearn model,
     you need to have the same sklearn version as the one used to train the
@@ -147,11 +160,11 @@ def extract_loc_roc_sklearn(
     Returns
     -------
     time_loc : np.float64
-        Time of LoC in seconds.
+        Time of LoC in seconds from the beginning of the recording.
     time_roc : np.float64
-        Time of RoC in seconds.
+        Time of RoC in seconds from the beginning of the recording.
     t : np.ndarray
-        Time of each epoch in seconds.
+        Time of each epoch in seconds from the beginning of the recording.
     probability : np.ndarray
         Probability of each epoch.
     """
@@ -162,5 +175,8 @@ def extract_loc_roc_sklearn(
     probability = voting_ensemble_model.predict_proba(input_samples)
     probability = smooth_probability(probability)
     time_loc, time_roc, t = proba_to_tloc_troc(probability, epochs_duration=30)
+    # Express times relative to the original recording, e.g. if leading
+    # samples were removed with truncate_fif or raw.crop
+    time_loc, time_roc, t = (x + raw.first_time for x in (time_loc, time_roc, t))
 
     return time_loc, time_roc, t, probability
