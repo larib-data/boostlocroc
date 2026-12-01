@@ -6,30 +6,39 @@ The detection is made by fitting an activation function to the outputs of the gr
 
 
 ## Installation
-First, ensure you have downloaded the boostlocroc folder containing this README and have an up-to-date version of ```pip```. To install the ```boostlocroc``` Python package, run the following command lines in a terminal:
+Install the package from PyPI:
 ```
-cd <this_folder>
+pip install boostlocroc
+```
+To also install the packages needed to run the quickstart notebook:
+```
+pip install "boostlocroc[examples]"
+```
+
+To install from source (for development), clone the [GitHub repository](https://github.com/larib-data/boost-loc-roc) and run:
+```
+cd boost-loc-roc
 pip install -e .
 ```
-and follow the instructions. Once that's done, you can import and use the package functions in your Python files; see ```quickstart.ipynb``` for an example.
+Once that's done, you can import and use the package functions in your Python files; see [`quickstart.ipynb`](https://github.com/larib-data/boost-loc-roc/blob/main/quickstart.ipynb) for an example.
 
 ## Quickstart
-See `quickstart.ipynb` on how to load the trained model on an EEG recording taken from the [VitalDB](https://vitaldb.net/) dataset. The expected data type is .fif.
+See [`quickstart.ipynb`](https://github.com/larib-data/boost-loc-roc/blob/main/quickstart.ipynb) on how to load the trained model on an EEG recording taken from the [VitalDB](https://vitaldb.net/) dataset. The expected data type is .fif. Example recordings are in the `data/` folder of the GitHub repository (they are not shipped with the PyPI package).
 
 ## Project structure
 File to go to if you're here to apply the paper's algorithm without modifying its parameters or method:
-- The main functions are in the `boostlocroc/main.py` file. , all the code you need is here. 
+- The main functions are in the `src/boostlocroc/main.py` file; all the code you need is here. 
 
 Files to go to if you want to take a look under the hood:
-- The code for preprocessing is in `boostlocroc.utils.preprocessing.py`. 
-- The code for extracting EEG features before applying the model is in the `boostlocroc.utils.eeg_features.py` file.
-- The code for visualization is in the `boostlocroc/vis.py` file. 
-- The `boostlocroc/model/` folder contains the models used for prediction. The ONNX model (`voting_model.onnx`) is primary and used off-the-shelf.
+- The code for preprocessing is in `src/boostlocroc/utils/preprocessing.py`. 
+- The code for extracting EEG features before applying the model is in the `src/boostlocroc/eeg_features.py` file.
+- The code for visualization is in the `src/boostlocroc/vis.py` file. 
+- The `src/boostlocroc/model_weights/` folder contains the models used for prediction. The ONNX model (`voting_model.onnx`) is primary and used off-the-shelf.
 
 Files to go to if you feel like digging through archives: 
 - The scikit-learn models are not used off-the-shelf and are kept for archival purposes.
 They could be helpful if you try to train your own model.
-- The `boostlocroc/archive/` folder contains code used for the [paper](https://ieeexplore.ieee.org/abstract/document/10199018). The code in this folder is now deprecated. This code is just for information and is not expected to run smoothly.
+- The `src/boostlocroc/archive/` folder contains code used for the [paper](https://ieeexplore.ieee.org/abstract/document/10199018). The code in this folder is now deprecated. This code is just for information and is not expected to run smoothly.
 
 ## Citing this work
 If this package was helpful to you, please cite it: \
