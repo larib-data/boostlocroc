@@ -81,7 +81,8 @@ def base_plot_spectrogram(
         NFFT=int(nperseg),
         mode="psd",
         cmap="jet",
-        noverlap=int(noverlap)
+        noverlap=int(noverlap),
+        xextent=(time[0], time[-1]),  # align with `time` and `t_proba`
     )
 
     im.set_clim(-20, 25)
