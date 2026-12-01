@@ -115,7 +115,7 @@ def load_voting_skmodel(
     option = define_option(subsampling, weighted, binary)
 
     cross_val_pathname = f"cross_val_weights_{seed}_{option}"
-    weights_dir = "boost_loc_roc/model_weights/"
+    weights_dir = op.join(op.dirname(op.dirname(__file__)), "model_weights")
     models = get_models(weights_dir, cross_val_pathname, n_splits)
 
     voting_ensemble_model = create_voting_ensemble_model(models, weights_dir)

@@ -1,28 +1,44 @@
 # boostlocroc: automated detection of loss and return of consciousness based on electro-encephalograms
 
-This repo contains a Python package. It implements an off-the-shelf method to automatically detect times of loss of consciousness (LoC) and return of consciousness (RoC) on intraoperative EEG during general anesthesia. 
+This repository contains a Python package. It implements an off-the-shelf method to automatically detect times of loss of consciousness (LoC) and return of consciousness (RoC) on intraoperative EEG during general anesthesia. 
 
-The detection is made by fitting an activation function to the outputs of the gradient boosting model trained on the PSD of 30-second epochs of EEG signal, see [paper](https://ieeexplore.ieee.org/abstract/document/10199018). 
+The detection is made by fitting an activation function to the outputs of the gradient boosting model trained on the Power Spectral Density (PSD) of 30-second epochs of EEG signal, see [paper](https://ieeexplore.ieee.org/abstract/document/10199018). 
 
 
 ## Installation
-First, ensure you have downloaded the boostlocroc folder containing this README and have an up-to-date version of ```pip```. To install the ```boostlocroc``` Python package, run the following command lines in a terminal:
+Install the package from PyPI:
 ```
-cd <this_folder>
+pip install boostlocroc
+```
+To also install the packages needed to run the quickstart notebook:
+```
+pip install "boostlocroc[examples]"
+```
+
+To install from source (for development), clone the [GitHub repository](https://github.com/larib-data/boostlocroc) and run:
+```
+cd boostlocroc
 pip install -e .
 ```
-and follow the instructions. Once that's done, you can import and use the package functions in your Python files; see ```quickstart.ipynb``` for an example.
+Once that's done, you can import and use the package functions in your Python files; see [`quickstart.ipynb`](https://github.com/larib-data/boostlocroc/blob/main/quickstart.ipynb) for an example.
 
 ## Quickstart
-See `quickstart.ipynb` on how to load the trained model on an EEG recording taken from the [VitalDB](https://vitaldb.net/) dataset. The expected data type is .fif.
-
-See `quickstart_vitaldb.ipynb` on how to load tracks from the [VitalDB](https://vitaldb.net/) dataset and load the trained model.
+See [`quickstart.ipynb`](https://github.com/larib-data/boostlocroc/blob/main/quickstart.ipynb) on how to load the trained model on an EEG recording taken from the [VitalDB](https://vitaldb.net/) dataset. The expected data type is .fif. Example recordings are in the `data/` folder of the GitHub repository (they are not shipped with the PyPI package).
 
 ## Project structure
-The main functions are in the `boostlocroc/main.py` file. The code for preprocessing is in `boostlocroc.utils.preprocessing.py`. The code for extracting EEG features before applying the model is in the `boostlocroc.utils.eeg_features.py` file. The code for visualization is in the `boostlocroc/vis.py` file. \
-The `boostlocroc/model/` folder contains the models used for prediction. The ONNX model (`voting_model.onnx`) is primary and used off-the-shelf. The scikit-learn models are not used off-the-shelf and are kept for archival purposes.
-They could be helpful if you try to train your own model. \
-The `boostlocroc/archive/` folder contains code used for the [paper](https://ieeexplore.ieee.org/abstract/document/10199018). The code in this folder is now deprecated. This code is just for information and is not expected to run smoothly if you run it. \
+File to go to if you're here to apply the paper's algorithm without modifying its parameters or method:
+- The main functions are in the `src/boostlocroc/main.py` file; all the code you need is here. 
+
+Files to go to if you want to take a look under the hood:
+- The code for preprocessing is in `src/boostlocroc/utils/preprocessing.py`. 
+- The code for extracting EEG features before applying the model is in the `src/boostlocroc/eeg_features.py` file.
+- The code for visualization is in the `src/boostlocroc/vis.py` file. 
+- The `src/boostlocroc/model_weights/` folder contains the models used for prediction. The ONNX model (`voting_model.onnx`) is primary and used off-the-shelf.
+
+Files to go to if you feel like digging through archives: 
+- The scikit-learn models are not used off-the-shelf and are kept for archival purposes.
+They could be helpful if you try to train your own model.
+- The `src/boostlocroc/archive/` folder contains code used for the [paper](https://ieeexplore.ieee.org/abstract/document/10199018). The code in this folder is now deprecated. This code is just for information and is not expected to run smoothly.
 
 ## Citing this work
 If this package was helpful to you, please cite it: \

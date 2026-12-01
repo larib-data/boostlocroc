@@ -1,41 +1,69 @@
-[tool.poetry]
+[build-system]
+requires = ["hatchling >= 1.27"]
+build-backend = "hatchling.build"
+
+[project]
 name = "boostlocroc"
 version = "0.1.0"
 description = "Detection of loss and return of consciousness from electro-encephalograms during general anesthesia"
-authors = [
-    "Virginie Loison <virg.loison@gmail.com>", 
-    "Orianne Saint Aubin <oriane.saintaubinhelle@aphp.fr>",
-    "Inès Khemiri <ikhemir@hotmail.fr>",
-    "Emilia Turc <emilia.turc@etu.u-paris.fr>",
-    "Jérôme Cartailler <jerome.cartailler@inserm.fr>"
-]
-maintainer = [
-    "Virginie Loison <virg.loison@gmail.com>"
-]
-license = "BSD-3-Clause"
 readme = "README.md"
-requires-python = "^3.10"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Virginie Loison", email = "virginiegloison@gmail.com" },
+    { name = "Orianne Saint Aubin", email = "oriane.saintaubinhelle@aphp.fr" },
+    { name = "Inès Khemiri", email = "ikhemir@hotmail.fr" },
+    { name = "Emilia Turc", email = "emilia.turc@etu.u-paris.fr" },
+    { name = "Jérôme Cartailler", email = "jerome.cartailler@inserm.fr" },
+    { name = "Sofiane Sifaoui" },
+]
+maintainers = [
+    { name = "Virginie Loison", email = "virginiegloison@gmail.com" },
+]
+keywords = ["EEG", "anesthesia", "consciousness", "machine learning", "MNE"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "joblib>=1.4.2",
+    "matplotlib>=3.9.2",
+    "mne>=1.5.1",
+    "numpy>=1.26.4",
+    "onnxruntime>=1.16.0",
+    "pandas>=2.2.3",
+    "scikit-learn>=1.3.2",
+    "scipy>=1.14.1",
+]
 
-[tool.poetry.dependencies]
-joblib = "^1.4.2"
-matplotlib = "^3.9.2"
-mne = "^1.5.1"
-numpy = "^1.26.4"
-pandas = "^2.2.3"
-pytz = "^2020.1"
-scikit-learn = "^1.3.2"
-scipy = "^1.14.1"
-tqdm = "^4.66.5"
-vitaldb = "^1.4.1"
-ipython = "^8.27.0"
-ipykernel = "^6.7.0"
-onnxruntime = "^1.16.0"
+[project.optional-dependencies]
+# Extra packages for running quickstart.ipynb and the archived research code
+examples = [
+    "ipykernel>=6.7.0",
+    "tqdm>=4.66.5",
+    "vitaldb>=1.4.1",
+]
 
-[tool.poetry.dev-dependencies]
-ruff= "^0.6.7"
-skl2onnx = "^1.16.0"
-pynacl = "^1.4.0"
+[project.urls]
+Homepage = "https://github.com/larib-data/boostlocroc"
+Issues = "https://github.com/larib-data/boostlocroc/issues"
+Paper = "https://ieeexplore.ieee.org/abstract/document/10199018"
 
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[dependency-groups]
+dev = [
+    "build",
+    "twine",
+    "ruff>=0.6.7",
+    "skl2onnx>=1.16.0",
+]
+
+[tool.hatch.build.targets.sdist]
+# Keep the EEG recordings in data/ and the notebook out of the uploaded archive
+include = [
+    "src/boostlocroc",
+    "README.md",
+    "LICENSE",
+]
