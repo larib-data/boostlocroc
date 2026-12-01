@@ -15,15 +15,15 @@ To also install the packages needed to run the quickstart notebook:
 pip install "boostlocroc[examples]"
 ```
 
-To install from source (for development), clone the [GitHub repository](https://github.com/larib-data/boost-loc-roc) and run:
+To install from source (for development), clone the [GitHub repository](https://github.com/larib-data/boostlocroc) and run:
 ```
-cd boost-loc-roc
+cd boostlocroc
 pip install -e .
 ```
-Once that's done, you can import and use the package functions in your Python files; see [`quickstart.ipynb`](https://github.com/larib-data/boost-loc-roc/blob/main/quickstart.ipynb) for an example.
+Once that's done, you can import and use the package functions in your Python files; see [`quickstart.ipynb`](https://github.com/larib-data/boostlocroc/blob/main/quickstart.ipynb) for an example.
 
 ## Quickstart
-See [`quickstart.ipynb`](https://github.com/larib-data/boost-loc-roc/blob/main/quickstart.ipynb) on how to load the trained model on an EEG recording taken from the [VitalDB](https://vitaldb.net/) dataset. The expected data type is .fif. Example recordings are in the `data/` folder of the GitHub repository (they are not shipped with the PyPI package).
+See [`quickstart.ipynb`](https://github.com/larib-data/boostlocroc/blob/main/quickstart.ipynb) on how to load the trained model on an EEG recording taken from the [VitalDB](https://vitaldb.net/) dataset. The expected data type is .fif. Example recordings are in the `data/` folder of the GitHub repository (they are not shipped with the PyPI package).
 
 ## Project structure
 File to go to if you're here to apply the paper's algorithm without modifying its parameters or method:

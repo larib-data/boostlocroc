@@ -48,8 +48,8 @@ examples = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/larib-data/boost-loc-roc"
-Issues = "https://github.com/larib-data/boost-loc-roc/issues"
+Homepage = "https://github.com/larib-data/boostlocroc"
+Issues = "https://github.com/larib-data/boostlocroc/issues"
 Paper = "https://ieeexplore.ieee.org/abstract/document/10199018"
 
 [dependency-groups]
