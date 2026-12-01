@@ -15,9 +15,7 @@ def truncate_fif(raw, electrode=1, window_sec=5.0, threshold_uv=1.0):
     A window is considered flat (e.g. electrodes not yet placed or already
     removed) if the standard deviation of the signal in that window is below
     `threshold_uv` uV. Data before the first non-flat window and after the
-    last non-flat window is removed. Working on windows rather than on
-    individual samples makes the detection robust to the low-amplitude noise
-    present in flat segments. The EEG signal in the raw object is expected
+    last non-flat window is removed. The EEG signal in the raw object is expected
     to be in volts.
 
     Parameters
