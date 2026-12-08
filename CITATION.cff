@@ -33,8 +33,8 @@ authors:
     family-names: Sifaoui
     affiliation: "Institut Polytechnique de Paris"
     orcid: "https://orcid.org/0009-0005-1530-3092"
-version: 0.1.0
-date-released: "2026-12-01"
+version: 0.1.1
+date-released: "2026-12-08"
 license: GPL-3.0-only
 repository-code: "https://github.com/larib-data/boostlocroc"
 url: "https://pypi.org/project/boostlocroc/"
