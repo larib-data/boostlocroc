@@ -42,10 +42,10 @@ They could be helpful if you try to train your own model.
 
 ## Citing this work
 If this package was helpful to you, please cite it: \
-O. S. Aubin, I. Khemir, J. Perdereau, C. Touchard, F. Vallée and J. Cartailler, "Repurposing electroencephalographic signal for automatic segmentation of intra-operative periods under general anesthesia," IEEE EUROCON 2023 - 20th International Conference on Smart Technologies, Torino, Italy, 2023, pp. 286-290, doi: 10.1109/EUROCON56442.2023.10199018.
+O. Saint Aubin, I. Khemir, J. Perdereau, C. Touchard, F. Vallée and J. Cartailler, "Repurposing electroencephalographic signal for automatic segmentation of intra-operative periods under general anesthesia," IEEE EUROCON 2023 - 20th International Conference on Smart Technologies, Torino, Italy, 2023, pp. 286-290, doi: 10.1109/EUROCON56442.2023.10199018.
 ```
 @INPROCEEDINGS{aubin2023repurposing,
-  author={Aubin, O. Saint and Khemir, I. and Perdereau, J. and Touchard, C. and Vallée, F. and Cartailler, J.},
+  author={Saint Aubin, O. and Khemir, I. and Perdereau, J. and Touchard, C. and Vallée, F. and Cartailler, J.},
   booktitle={IEEE EUROCON 2023 - 20th International Conference on Smart Technologies}, 
   title={Repurposing electroencephalographic signal for automatic segmentation of intra-operative periods under general anesthesia}, 
   year={2023},
