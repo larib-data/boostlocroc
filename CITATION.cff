@@ -13,16 +13,26 @@ abstract: >-
 authors:
   - given-names: Virginie
     family-names: Loison
+    affiliation: "Inria, Inserm, AP-HP"
+    orcid: "https://orcid.org/0009-0001-2999-7831"
   - given-names: Oriane
     family-names: Saint Aubin
+    orcid: "https://orcid.org/0000-0001-9782-9787"
+    affiliation: "Université Paris Cité, Inserm, AP-HP"
   - given-names: Inès
     family-names: Khemir
   - given-names: Emilia
     family-names: Turc
+    affiliation: "Université Paris Cité, Inserm, AP-HP"
+    orcid: "https://orcid.org/0009-0004-5760-0493"
   - given-names: Jérôme
     family-names: Cartailler
+    affiliation: "Université Paris Cité, Inserm, AP-HP"
+    orcid: "https://orcid.org/0000-0002-3559-4887"
   - given-names: Sofiane
     family-names: Sifaoui
+    affiliation: "Institut Polytechnique de Paris"
+    orcid: "https://orcid.org/0009-0005-1530-3092"
 version: 0.1.0
 date-released: "2026-12-01"
 license: GPL-3.0-only
