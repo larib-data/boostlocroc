@@ -1,5 +1,7 @@
 # boostlocroc: automated detection of loss and return of consciousness based on electro-encephalograms
 
+[![PyPI](https://img.shields.io/pypi/v/boostlocroc)](https://pypi.org/project/boostlocroc/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24976265.svg)](https://doi.org/10.5281/zenodo.24976265)
+
 This repository contains a Python package. It implements an off-the-shelf method to automatically detect times of loss of consciousness (LoC) and return of consciousness (RoC) on intraoperative EEG during general anesthesia. 
 
 The detection is made by fitting an activation function to the outputs of the gradient boosting model trained on the Power Spectral Density (PSD) of 30-second epochs of EEG signal, see [paper](https://ieeexplore.ieee.org/abstract/document/10199018). 
@@ -54,3 +56,5 @@ O. Saint Aubin, I. Khemir, J. Perdereau, C. Touchard, F. Vallée and J. Cartaill
   pages={286-290},
   doi={10.1109/EUROCON56442.2023.10199018}}
   ```
+
+To cite the software itself, use its Zenodo DOI: [10.5281/zenodo.24976265](https://doi.org/10.5281/zenodo.24976265). This DOI always points to the latest version; each release also has its own DOI, listed on the [Zenodo record](https://doi.org/10.5281/zenodo.24976265). GitHub's "Cite this repository" button (generated from `CITATION.cff`) gives the citation in APA and BibTeX formats.

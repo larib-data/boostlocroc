@@ -3,6 +3,7 @@ message: >-
   If you use this software, please cite it using the metadata below,
   as well as the associated paper listed in the references.
 type: software
+doi: 10.5281/zenodo.24976265
 title: "boostlocroc: automated detection of loss and return of consciousness based on electro-encephalograms"
 abstract: >-
   Python package implementing an off-the-shelf method to automatically detect
