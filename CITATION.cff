@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite it using the metadata below,
+  as well as the associated paper listed in the references.
+type: software
+title: "boostlocroc: automated detection of loss and return of consciousness based on electro-encephalograms"
+abstract: >-
+  Python package implementing an off-the-shelf method to automatically detect
+  times of loss of consciousness (LoC) and return of consciousness (RoC) on
+  intraoperative EEG during general anesthesia, by fitting an activation
+  function to the outputs of a gradient boosting model trained on the power
+  spectral density of 30-second EEG epochs.
+authors:
+  - given-names: Virginie
+    family-names: Loison
+  - given-names: Oriane
+    family-names: Saint Aubin
+  - given-names: Inès
+    family-names: Khemir
+  - given-names: Emilia
+    family-names: Turc
+  - given-names: Jérôme
+    family-names: Cartailler
+  - given-names: Sofiane
+    family-names: Sifaoui
+version: 0.1.0
+date-released: "2026-12-01"
+license: GPL-3.0-only
+repository-code: "https://github.com/larib-data/boostlocroc"
+url: "https://pypi.org/project/boostlocroc/"
+keywords:
+  - EEG
+  - anesthesia
+  - consciousness
+  - machine learning
+  - MNE
+references:
+  - type: conference-paper
+    title: >-
+      Repurposing electroencephalographic signal for automatic segmentation
+      of intra-operative periods under general anesthesia
+    authors:
+      - given-names: O.
+        family-names: Saint Aubin
+      - given-names: I.
+        family-names: Khemir
+      - given-names: J.
+        family-names: Perdereau
+      - given-names: C.
+        family-names: Touchard
+      - given-names: F.
+        family-names: Vallée
+      - given-names: J.
+        family-names: Cartailler
+    collection-title: "IEEE EUROCON 2023 - 20th International Conference on Smart Technologies"
+    conference:
+      name: "IEEE EUROCON 2023"
+      city: Torino
+      country: IT
+    year: 2023
+    start: 286
+    end: 290
+    doi: 10.1109/EUROCON56442.2023.10199018
