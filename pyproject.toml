@@ -12,8 +12,8 @@ license = "GPL-3.0-only"
 license-files = ["LICENSE"]
 authors = [
     { name = "Virginie Loison", email = "virginiegloison@gmail.com" },
-    { name = "Orianne Saint Aubin", email = "oriane.saintaubinhelle@aphp.fr" },
-    { name = "Inès Khemiri", email = "ikhemir@hotmail.fr" },
+    { name = "Oriane Saint Aubin", email = "oriane.saintaubinhelle@aphp.fr" },
+    { name = "Inès Khemir", email = "ikhemir@hotmail.fr" },
     { name = "Emilia Turc", email = "emilia.turc@etu.u-paris.fr" },
     { name = "Jérôme Cartailler", email = "jerome.cartailler@inserm.fr" },
     { name = "Sofiane Sifaoui" },
